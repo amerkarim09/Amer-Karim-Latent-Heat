@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-latent-heat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Latent heat by Amer Karim: the energy that changes state without changing temperature, the whole heating curve of water, ice dropped into water, and the latent heat an experiment implies",
+  "type": "commonjs",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "author": "Amer Karim"
+}

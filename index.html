@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim — الحرارة الكامنة</title>
+<style>
+  :root{--bg:#0f1720;--card:#16222e;--line:#27394a;--ink:#e8eef4;--dim:#9db0c2;--ok:#3ddc97;--bad:#ff6b6b;--accent:#4aa8ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif;line-height:1.7;padding:20px 14px 60px}
+  header{max-width:900px;margin:0 auto 22px}
+  h1{font-size:1.5rem;margin:0 0 6px}
+  .sub{color:var(--dim);font-size:.95rem;margin:0}
+  main{max-width:900px;margin:0 auto;display:grid;gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h2{font-size:1.1rem;margin:0 0 4px}
+  .hint{color:var(--dim);font-size:.88rem;margin:0 0 14px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  @media(max-width:640px){.row,.row3{grid-template-columns:1fr}}
+  label{display:block;font-size:.9rem;color:var(--dim);margin-bottom:5px}
+  input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0c141c;color:var(--ink);font-size:1rem;font-family:inherit}
+  input.ltr{direction:ltr;text-align:left;font-family:"Consolas","Courier New",monospace}
+  button{margin-top:14px;padding:10px 22px;border:0;border-radius:10px;background:var(--accent);color:#04121f;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit}
+  .out{margin-top:14px;font-size:.98rem}
+  .out table{width:100%;border-collapse:collapse}
+  .out td{padding:7px 4px;border-top:1px solid var(--line);vertical-align:top}
+  .out td:first-child{color:var(--dim);width:48%}
+  .verdict{font-weight:700;padding:10px 14px;border-radius:10px;display:block;margin-bottom:10px}
+  .verdict.ok{background:rgba(61,220,151,.12);color:var(--ok);border:1px solid rgba(61,220,151,.35)}
+  .verdict.bad{background:rgba(255,107,107,.12);color:var(--bad);border:1px solid rgba(255,107,107,.35)}
+  .err{color:var(--bad)}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Consolas","Courier New",monospace}
+  code{background:#0c141c;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-family:"Consolas","Courier New",monospace;font-size:.9em;direction:ltr;unicode-bidi:isolate;display:inline-block}
+  footer{max-width:900px;margin:26px auto 0;color:var(--dim);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>الحرارة الكامنة</h1>
+  <p class="sub">الطاقة التي تغيّر الحالة بدون أن تتغير درجة الحرارة، والمنحنى الحراري كامل من الجليد إلى البخار، وجليد يُلقى في ماء وأين يستقر الخليط، والحرارة الكامنة التي تعطيها تجربة. كل رقم على الصفحة يخرج من <code>lib.js</code>، وهو نفس الملف الذي يشغّل الاختبارات.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>١) المنحنى الحراري</h2>
+    <p class="hint">مثال: <code>0.2</code> كجم جليد يبدأ من <code>-10</code> درجة ويصل إلى بخار عند <code>100</code>.</p>
+    <div class="row">
+      <div><label for="m1">الكتلة (kg)</label><input id="m1" class="ltr" value="0.2" autocomplete="off"></div>
+      <div><label for="t1">درجة الحرارة الابتدائية (C)</label><input id="t1" class="ltr" value="-10" autocomplete="off"></div>
+    </div>
+    <button id="btnCurve" type="button">ارسم المنحنى</button>
+    <div class="out" id="curveout"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢) جليد في ماء</h2>
+    <p class="hint">مثال: <code>0.2</code> كجم ماء عند <code>80</code> و<code>0.05</code> كجم جليد عند <code>0</code>.</p>
+    <div class="row3">
+      <div><label for="mw">كتلة الماء (kg)</label><input id="mw" class="ltr" value="0.2" autocomplete="off"></div>
+      <div><label for="tw">درجة حرارة الماء (C)</label><input id="tw" class="ltr" value="80" autocomplete="off"></div>
+      <div><label for="mi">كتلة الجليد (kg)</label><input id="mi" class="ltr" value="0.05" autocomplete="off"></div>
+    </div>
+    <div class="row">
+      <div><label for="ti">درجة حرارة الجليد (C)</label><input id="ti" class="ltr" value="0" autocomplete="off"></div>
+      <div></div>
+    </div>
+    <button id="btnMix" type="button">احسب الخليط</button>
+    <div class="out" id="mixout"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣) الحرارة الكامنة من سخان</h2>
+    <p class="hint">مثال: سخان <code>100</code> واط يعمل <code>300</code> ثانية يصهر <code>0.088</code> كجم جليد. اترك الفقد صفر لو مش معطى.</p>
+    <div class="row3">
+      <div><label for="p">قدرة السخان (W)</label><input id="p" class="ltr" value="100" autocomplete="off"></div>
+      <div><label for="t">الزمن (s)</label><input id="t" class="ltr" value="300" autocomplete="off"></div>
+      <div><label for="mh">الكتلة المصهورة (kg)</label><input id="mh" class="ltr" value="0.088" autocomplete="off"></div>
+    </div>
+    <div class="row">
+      <div><label for="loss">الفقد في القدرة (W)</label><input id="loss" class="ltr" value="0" autocomplete="off"></div>
+      <div></div>
+    </div>
+    <button id="btnHeater" type="button">استخرج الحرارة الكامنة</button>
+    <div class="out" id="heaterout"></div>
+  </section>
+
+  <section class="card">
+    <h2>٤) الحرارة الكامنة من خلط</h2>
+    <p class="hint">جليد عند صفر في ماء دافئ: الحرارة التي فقدها الماء تصهر الجليد وتسخّن الماء الناتج.</p>
+    <div class="row">
+      <div><label for="mw2">كتلة الماء (kg)</label><input id="mw2" class="ltr" value="0.2" autocomplete="off"></div>
+      <div><label for="tw2">درجة حرارة الماء (C)</label><input id="tw2" class="ltr" value="40" autocomplete="off"></div>
+    </div>
+    <div class="row">
+      <div><label for="mi2">كتلة الجليد (kg)</label><input id="mi2" class="ltr" value="0.05" autocomplete="off"></div>
+      <div><label for="tf2">درجة الحرارة النهائية (C)</label><input id="tf2" class="ltr" value="12" autocomplete="off"></div>
+    </div>
+    <button id="btnMixLat" type="button">استخرج الحرارة الكامنة</button>
+    <div class="out" id="mixlatout"></div>
+  </section>
+</main>
+<footer>Amer Karim — أداة الحرارة الكامنة للثانوية العامة. الثوابت: حرارة انصهار الجليد 334000، التبخير 2260000، جليد 2100، ماء 4186 جول لكل كجم كلفن.</footer>
+<script src="lib.js"></script>
+<script>
+(function () {
+  'use strict';
+  var L = window.LatentHeat;
+
+  function ltr(t) { return '<span class="ltr">' + t + '</span>'; }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function row(label, value) { return '<tr><td>' + label + '</td><td>' + value + '</td></tr>'; }
+  function fail(id, e) { document.getElementById(id).innerHTML = '<span class="err">' + esc(e.message || e) + '</span>'; }
+  function f(x, d) { return Number(x).toFixed(d === undefined ? 2 : d); }
+  function val(id) { return document.getElementById(id).value; }
+
+  function runCurve() {
+    try {
+      var c = L.curve({ massKg: val('m1'), startC: val('t1') });
+      var rows = '', i;
+      for (i = 0; i < c.stages.length; i++) {
+        rows += row(esc(c.stages[i].name), ltr(f(c.stages[i].energyJ, 0)) + ' J');
+      }
+      document.getElementById('curveout').innerHTML = '<table>' + rows +
+        row('الطاقة الكلية', ltr(f(c.totalJ, 0)) + ' J') +
+        row('بالكيلوجول', ltr(f(c.totalJ / 1000, 2)) + ' kJ') +
+        '</table>';
+    } catch (e) { fail('curveout', e); }
+  }
+
+  function runMix() {
+    try {
+      var m = L.mixture({ waterMassKg: val('mw'), waterTempC: val('tw'), iceMassKg: val('mi'), iceTempC: val('ti') });
+      var head = m.allMelted
+        ? '<span class="verdict ok">' + esc(m.message) + '</span>'
+        : '<span class="verdict bad">' + esc(m.message) + '</span>';
+      document.getElementById('mixout').innerHTML = head + '<table>' +
+        row('الحرارة المتاحة من الماء', ltr(f(m.heatAvailableJ, 0)) + ' J') +
+        row('طاقة تسخين الجليد إلى صفر', ltr(f(m.heatToWarmIceJ, 0)) + ' J') +
+        row('طاقة صهر الجليد كله', ltr(f(m.heatToMeltAllJ, 0)) + ' J') +
+        row('الجليد المصهور', ltr(f(m.meltedKg, 4)) + ' kg') +
+        row('الجليد المتبقي', ltr(f(m.iceLeftKg, 4)) + ' kg') +
+        row('درجة الحرارة النهائية', ltr(f(m.finalC, 2)) + ' C') +
+        '</table>';
+    } catch (e) { fail('mixout', e); }
+  }
+
+  function runHeater() {
+    try {
+      var r = L.latentFromHeater({ powerW: val('p'), timeS: val('t'), massKg: val('mh'), lossPowerW: val('loss') });
+      document.getElementById('heaterout').innerHTML = '<table>' +
+        row('الطاقة الداخلة للعينة', ltr(f(r.energyJ, 0)) + ' J') +
+        row('الحرارة الكامنة (J/kg)', ltr(f(r.latent, 0))) +
+        row('بالكيلوجول لكل كجم', ltr(f(r.latent / 1000, 1)) + ' kJ/kg') +
+        row('الفقد مأخوذ في الحساب', r.withLosses ? 'نعم' : 'لا') +
+        '</table>';
+    } catch (e) { fail('heaterout', e); }
+  }
+
+  function runMixLat() {
+    try {
+      var r = L.latentFromMixture({ waterMassKg: val('mw2'), waterTempC: val('tw2'), iceMassKg: val('mi2'), finalTempC: val('tf2') });
+      document.getElementById('mixlatout').innerHTML = '<table>' +
+        row('الحرارة التي فقدها الماء', ltr(f(r.heatFromWaterJ, 0)) + ' J') +
+        row('منها لتسخين الماء الناتج', ltr(f(r.heatToWarmMeltJ, 0)) + ' J') +
+        row('الحرارة الكامنة (J/kg)', ltr(f(r.latent, 0))) +
+        row('بالكيلوجول لكل كجم', ltr(f(r.latentKj, 1)) + ' kJ/kg') +
+        '</table>';
+    } catch (e) { fail('mixlatout', e); }
+  }
+
+  document.getElementById('btnCurve').addEventListener('click', runCurve);
+  document.getElementById('btnMix').addEventListener('click', runMix);
+  document.getElementById('btnHeater').addEventListener('click', runHeater);
+  document.getElementById('btnMixLat').addEventListener('click', runMixLat);
+  document.getElementById('t1').addEventListener('keydown', function (e) { if (e.key === 'Enter') runCurve(); });
+  document.getElementById('ti').addEventListener('keydown', function (e) { if (e.key === 'Enter') runMix(); });
+  document.getElementById('loss').addEventListener('keydown', function (e) { if (e.key === 'Enter') runHeater(); });
+  document.getElementById('tf2').addEventListener('keydown', function (e) { if (e.key === 'Enter') runMixLat(); });
+
+  runCurve();
+  runMix();
+  runHeater();
+  runMixLat();
+}());
+</script>
+</body>
+</html>
