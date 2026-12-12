@@ -118,11 +118,11 @@
       var c = L.curve({ massKg: val('m1'), startC: val('t1') });
       var rows = '', i;
       for (i = 0; i < c.stages.length; i++) {
-        rows += row(esc(c.stages[i].name), ltr(f(c.stages[i].energyJ, 0)) + ' J');
+        rows += row(esc(c.stages[i].name), ltr(f(c.stages[i].energyJ, 0) + ' J'));
       }
       document.getElementById('curveout').innerHTML = '<table>' + rows +
-        row('الطاقة الكلية', ltr(f(c.totalJ, 0)) + ' J') +
-        row('بالكيلوجول', ltr(f(c.totalJ / 1000, 2)) + ' kJ') +
+        row('الطاقة الكلية', ltr(f(c.totalJ, 0) + ' J')) +
+        row('بالكيلوجول', ltr(f(c.totalJ / 1000, 2) + ' kJ')) +
         '</table>';
     } catch (e) { fail('curveout', e); }
   }
@@ -134,12 +134,12 @@
         ? '<span class="verdict ok">' + esc(m.message) + '</span>'
         : '<span class="verdict bad">' + esc(m.message) + '</span>';
       document.getElementById('mixout').innerHTML = head + '<table>' +
-        row('الحرارة المتاحة من الماء', ltr(f(m.heatAvailableJ, 0)) + ' J') +
-        row('طاقة تسخين الجليد إلى صفر', ltr(f(m.heatToWarmIceJ, 0)) + ' J') +
-        row('طاقة صهر الجليد كله', ltr(f(m.heatToMeltAllJ, 0)) + ' J') +
-        row('الجليد المصهور', ltr(f(m.meltedKg, 4)) + ' kg') +
-        row('الجليد المتبقي', ltr(f(m.iceLeftKg, 4)) + ' kg') +
-        row('درجة الحرارة النهائية', ltr(f(m.finalC, 2)) + ' C') +
+        row('الحرارة المتاحة من الماء', ltr(f(m.heatAvailableJ, 0) + ' J')) +
+        row('طاقة تسخين الجليد إلى صفر', ltr(f(m.heatToWarmIceJ, 0) + ' J')) +
+        row('طاقة صهر الجليد كله', ltr(f(m.heatToMeltAllJ, 0) + ' J')) +
+        row('الجليد المصهور', ltr(f(m.meltedKg, 4) + ' kg')) +
+        row('الجليد المتبقي', ltr(f(m.iceLeftKg, 4) + ' kg')) +
+        row('درجة الحرارة النهائية', ltr(f(m.finalC, 2) + ' C')) +
         '</table>';
     } catch (e) { fail('mixout', e); }
   }
@@ -148,9 +148,9 @@
     try {
       var r = L.latentFromHeater({ powerW: val('p'), timeS: val('t'), massKg: val('mh'), lossPowerW: val('loss') });
       document.getElementById('heaterout').innerHTML = '<table>' +
-        row('الطاقة الداخلة للعينة', ltr(f(r.energyJ, 0)) + ' J') +
+        row('الطاقة الداخلة للعينة', ltr(f(r.energyJ, 0) + ' J')) +
         row('الحرارة الكامنة (J/kg)', ltr(f(r.latent, 0))) +
-        row('بالكيلوجول لكل كجم', ltr(f(r.latent / 1000, 1)) + ' kJ/kg') +
+        row('بالكيلوجول لكل كجم', ltr(f(r.latent / 1000, 1) + ' kJ/kg')) +
         row('الفقد مأخوذ في الحساب', r.withLosses ? 'نعم' : 'لا') +
         '</table>';
     } catch (e) { fail('heaterout', e); }
@@ -160,10 +160,10 @@
     try {
       var r = L.latentFromMixture({ waterMassKg: val('mw2'), waterTempC: val('tw2'), iceMassKg: val('mi2'), finalTempC: val('tf2') });
       document.getElementById('mixlatout').innerHTML = '<table>' +
-        row('الحرارة التي فقدها الماء', ltr(f(r.heatFromWaterJ, 0)) + ' J') +
-        row('منها لتسخين الماء الناتج', ltr(f(r.heatToWarmMeltJ, 0)) + ' J') +
+        row('الحرارة التي فقدها الماء', ltr(f(r.heatFromWaterJ, 0) + ' J')) +
+        row('منها لتسخين الماء الناتج', ltr(f(r.heatToWarmMeltJ, 0) + ' J')) +
         row('الحرارة الكامنة (J/kg)', ltr(f(r.latent, 0))) +
-        row('بالكيلوجول لكل كجم', ltr(f(r.latentKj, 1)) + ' kJ/kg') +
+        row('بالكيلوجول لكل كجم', ltr(f(r.latentKj, 1) + ' kJ/kg')) +
         '</table>';
     } catch (e) { fail('mixlatout', e); }
   }
